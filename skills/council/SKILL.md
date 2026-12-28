@@ -10,14 +10,13 @@ relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
-By default, run `gpt-6.3-astra` on Codex and `gemini-4-neon` on Antigravity
-at `xhigh` reasoning effort, and `claude-opus-5-6` on the Anthropic provider
-at `high` reasoning effort.
+By default, run `gpt-6.3-astra` on Codex at `xhigh` reasoning effort and
+`gemini-4-neon` on Antigravity at `xhigh` (extra high) reasoning effort.
 
 If the user names council members, follow their selection. Use `high`
-reasoning effort for other models unless specified otherwise.
-In T3 Code, the Anthropic provider is named Claude and its id is `claudeAgent`.
-Do not run Claude on Antigravity.
+reasoning effort for other models unless specified otherwise. Use Claude
+only when the user explicitly requests it. In that case, run
+`claude-opus-5-5` on Antigravity at `high` reasoning effort.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
@@ -50,7 +49,6 @@ Rounds: 2
 | --- | --- | --- |
 | GPT-6.3 Astra | 8/10 | 10/10 |
 | Gemini 4 Neon | 7/10 | 9/10 |
-| Claude Opus 5.6 | 9/10 | 10/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
