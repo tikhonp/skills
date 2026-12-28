@@ -16,7 +16,9 @@ By default, run `gpt-6.3-astra` on Codex at `xhigh` reasoning effort and
 If the user names council members, follow their selection. Use `high`
 reasoning effort for other models unless specified otherwise. Use Claude
 only when the user explicitly requests it. In that case, run
-`claude-opus-5-5` on Antigravity at `high` reasoning effort.
+`claude-opus-5-6` on the Anthropic provider at `high` reasoning effort.
+In T3 Code, that provider is named Claude and its id is `claudeAgent`.
+Do not run Claude on Antigravity.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
