@@ -5,10 +5,11 @@ description: Trigger this if the user says 'council'.
 
 # Council
 
-Before an audit, address outstanding PR comments, fix known issues, and run
-relevant checks. Give council the updated implementation; do not defer known
-fixes until reviews return. If the user wants to discard the implementation
-and explore new ideas, skip fixes to code being replaced.
+For a review-only request, report findings without making changes. Otherwise,
+address outstanding PR comments, fix known issues, and run relevant checks
+before an audit. Skip fixes to code the user plans to replace.
+
+## Reviewers
 
 By default, run `gpt-6.3-astra` on Codex at `xhigh` reasoning effort and
 `gemini-4-neon` on Antigravity at `xhigh` (extra high) reasoning effort.
@@ -23,22 +24,30 @@ In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 the platform's subagent tools. If a model or provider is unavailable,
 report it and do not substitute another.
 
-Give each delegate the request and relevant context. For review or feedback,
-keep their work read-only. Collect their responses and summarize the useful
-findings, disagreements, and recommended next steps.
+Give each delegate the request, context, and verification results. Keep
+reviews read-only. For code reviews or `council N`, ask each reviewer for a
+score out of 10. Ask them to flag redundant or low-value tests. When direct
+evidence covers a narrow fix or UI polish, the absence of a permanent test
+alone should not cost points unless the repo requires one.
 
-Do not wait idle. When a result arrives, check its findings against the code
-at once and decide what to fix while the other delegates run. Do not edit
-files while a delegate still reviews the same checkout. If the user's
-instructions mark a delegate as non-blocking, do not wait for it; treat a
-late result as feedback and do not record its score.
+## Review rounds
 
-For a code review, ask each delegate for a score out of 10.
-Count each full review pass as one round.
-A fresh review after fixes starts a new round.
+- Check findings against the code as they arrive. Wait for the round to
+  finish before editing the shared checkout. If the user marks a reviewer
+  as non-blocking, don't wait for them or count a late score.
+- When implementing changes, fix confirmed issues within scope, rerun checks,
+  and start a fresh round. For `council N`, the target is at least `N/10`
+  from each required reviewer. Otherwise, continue until each is satisfied.
+- Don't add tests or helpers just to raise scores. If further changes would
+  substantially expand the PR, check with the user first. If no actionable
+  feedback remains, report any unmet target and stop.
 
-If the work ends in a pull request, put the results in the PR description.
-Put this section before the model and harness line at the end:
+## Reporting
+
+Summarize findings, disagreements, and next steps in the thread. For scored
+reviews, include the results for each round. If there's an open PR and
+edits are authorized, update this section in the description before the
+final model and harness line. Don't post a separate comment.
 
 ```markdown
 ## Council review
@@ -52,12 +61,3 @@ Rounds: 2
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
-If the PR is open, edit the description. Do not post a comment for this.
-If there is no PR, put the same results in the final reply only.
-
-If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
-
-Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
